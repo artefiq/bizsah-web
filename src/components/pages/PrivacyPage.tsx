@@ -81,10 +81,6 @@ const id = {
             <strong>Riwayat konsultasi:</strong> status permintaan (menunggu, diterima, ditolak, dibatalkan), tautan pertemuan dari staf, alasan
             penolakan, dan apakah kamu hadir.
           </li>
-          <li>
-            <strong>Token notifikasi perangkat</strong>, supaya kami bisa memberi kabar tentang permintaanmu. Token ini dihapus saat kamu keluar dari
-            akun.
-          </li>
         </ul>
         <p>
           Data ini hanya dipakai untuk mengatur konsultasi dan hanya bisa dibaca olehmu dan staf {p.short} yang menangani konsultasi. Kami tidak
@@ -119,8 +115,7 @@ const id = {
     ),
     notifikasi: (
       <p>
-        Pengingat mingguan dan pengingat jadwal konsultasi dijadwalkan langsung di perangkatmu. Kabar tentang permintaan konsultasi dapat dikirim
-        sebagai notifikasi push melalui layanan Apple Push Notification. Kamu bisa mematikan notifikasi di Pengaturan perangkat.
+        Pengingat mingguan dan pengingat jadwal konsultasi dijadwalkan langsung di perangkatmu. Kamu bisa mematikan notifikasi di Pengaturan perangkat.
       </p>
     ),
     "kontak-bpifk": (
@@ -145,7 +140,7 @@ const id = {
       <p>
         Kami tidak menjual datamu, tidak menampilkan iklan, dan tidak melacakmu di aplikasi atau situs lain. Data konsultasi hanya dibagikan kepada
         staf {p.short} yang menanganinya, dan kepada penyedia layanan yang membantu kami menjalankan aplikasi (Supabase untuk basis data, Google
-        dan Apple untuk proses masuk, Apple untuk notifikasi), sebatas yang diperlukan. Kami dapat mengungkapkan data bila diwajibkan oleh hukum.
+        dan Apple untuk proses masuk), sebatas yang diperlukan. Kami dapat mengungkapkan data bila diwajibkan oleh hukum.
       </p>
     ),
     simpan: (
@@ -258,9 +253,6 @@ const en: typeof id = {
             <strong>Consultation history:</strong> the request status (pending, accepted, declined, cancelled), the meeting link from staff, the
             reason for declining, and whether you attended.
           </li>
-          <li>
-            <strong>Device notification token</strong>, so we can update you about your requests. This token is removed when you sign out.
-          </li>
         </ul>
         <p>
           This data is only used to arrange consultations and can only be read by you and the {p.short} staff who handle consultations. We do not
@@ -295,8 +287,7 @@ const en: typeof id = {
     ),
     notifications: (
       <p>
-        Weekly reminders and consultation reminders are scheduled locally on your device. Updates about your consultation requests may be sent as
-        push notifications through the Apple Push Notification service. You can turn notifications off in your device&apos;s Settings.
+        Weekly reminders and consultation reminders are scheduled locally on your device. You can turn notifications off in your device&apos;s Settings.
       </p>
     ),
     "contact-bpifk": (
@@ -319,8 +310,7 @@ const en: typeof id = {
     sharing: (
       <p>
         We do not sell your data, show ads, or track you across other apps or websites. Consultation data is shared only with the {p.short} staff
-        who handle it, and with service providers that help us run the app (Supabase for the database, Google and Apple for sign-in, Apple for
-        notifications), only as far as needed. We may disclose data if required by law.
+        who handle it, and with service providers that help us run the app (Supabase for the database, Google and Apple for sign-in), only as far as needed. We may disclose data if required by law.
       </p>
     ),
     storage: (
