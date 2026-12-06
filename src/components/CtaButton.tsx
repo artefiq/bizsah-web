@@ -1,4 +1,5 @@
-import { ctaLabel, ctaShort, isLive, site } from "@/site.config";
+import { ctaText, isLive, site } from "@/site.config";
+import type { Lang } from "@/i18n";
 
 function AppleGlyph({ size }: { size: number }) {
   return (
@@ -12,15 +13,20 @@ function AppleGlyph({ size }: { size: number }) {
  * Sebelum rilis: lencana "Segera hadir" yang tidak bisa diklik.
  * Setelah `ctaKind: "appstore"` dan `ctaUrl` diisi: tautan ke App Store.
  */
-export function CtaButton({ size = "lg", short = false, inverted = false }: { size?: "sm" | "lg"; short?: boolean; inverted?: boolean }) {
+export function CtaButton({ lang, size = "lg", short = false, inverted = false }: { lang: Lang; size?: "sm" | "lg"; short?: boolean; inverted?: boolean }) {
   const sizing = size === "lg" ? "px-7 py-4 text-base sm:text-lg" : "px-4 py-2 text-sm";
   const colours = inverted ? "bg-white text-[#C4001C]" : "bg-brand text-white";
-  const label = short ? ctaShort : ctaLabel;
+  const t = ctaText(lang);
+  const label = short ? t.short : t.label;
   const base = `font-display inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-bold ${sizing} ${colours}`;
 
   if (!isLive) {
     return (
-      <span className={`${base} cursor-default opacity-95`} aria-disabled="true" title="BizSah belum tersedia di App Store">
+      <span
+        className={`${base} cursor-default opacity-95`}
+        aria-disabled="true"
+        title={lang === "id" ? "BizSah belum tersedia di App Store" : "BizSah is not on the App Store yet"}
+      >
         <AppleGlyph size={size === "lg" ? 20 : 16} />
         {label}
       </span>
@@ -40,13 +46,12 @@ export function CtaButton({ size = "lg", short = false, inverted = false }: { si
 }
 
 /** Tombol plus satu baris keterangan perangkat. */
-export function CtaBlock({ inverted = false }: { inverted?: boolean }) {
+export function CtaBlock({ lang, inverted = false }: { lang: Lang; inverted?: boolean }) {
+  const note = lang === "id" ? `Untuk iPhone & iPad${isLive ? "" : " · Tautan menyusul"}` : `For iPhone & iPad${isLive ? "" : " · Link coming soon"}`;
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-      <CtaButton inverted={inverted} />
-      <p className={`text-sm ${inverted ? "text-white/75" : "text-ink-soft"}`}>
-        Untuk iPhone & iPad{isLive ? "" : " · Tautan menyusul"}
-      </p>
+      <CtaButton lang={lang} inverted={inverted} />
+      <p className={`text-sm ${inverted ? "text-white/75" : "text-ink-soft"}`}>{note}</p>
     </div>
   );
 }

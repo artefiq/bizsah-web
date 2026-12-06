@@ -4,21 +4,23 @@ import { motion } from "motion/react";
 import { site, type TeamMember } from "@/site.config";
 import { SectionHead } from "../Eyebrow";
 import { Reveal } from "../motion";
+import type { Lang } from "@/i18n";
 
 /** Tersembunyi kalau `team` di site.config.ts kosong. */
-export function Team() {
+export function Team({ lang }: { lang: Lang }) {
   if (site.team.length === 0) return null;
+  const n = site.team.length;
+  const t =
+    lang === "id"
+      ? { eyebrow: "Tim", title: "Orang-orang di balik BizSah.", intro: `${n} orang dari Apple Developer Academy yang ingin mengurus izin usaha terasa lebih ringan.` }
+      : { eyebrow: "Team", title: "The people behind BizSah.", intro: `${n} people from the Apple Developer Academy who want business licensing to feel lighter.` };
   return (
     <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 md:pb-28">
-      <SectionHead
-        eyebrow="Tim"
-        title="Orang-orang di balik BizSah."
-        intro={`${site.team.length} orang dari Apple Developer Academy yang ingin mengurus izin usaha terasa lebih ringan.`}
-      />
+      <SectionHead eyebrow={t.eyebrow} title={t.title} intro={t.intro} />
       <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {site.team.map((m, i) => (
           <Reveal key={m.name} delay={i * 0.08} y={40}>
-            <Member member={m} index={i} />
+            <Member member={m} index={i} lang={lang} />
           </Reveal>
         ))}
       </ul>
@@ -26,7 +28,8 @@ export function Team() {
   );
 }
 
-function Member({ member: m, index }: { member: TeamMember; index: number }) {
+function Member({ member: m, index, lang }: { member: TeamMember; index: number; lang: Lang }) {
+  const on = lang === "id" ? "di" : "on";
   return (
     <motion.li whileHover="hover" className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-card-border bg-surface">
       <div
@@ -35,7 +38,7 @@ function Member({ member: m, index }: { member: TeamMember; index: number }) {
       >
         <motion.img
           src={m.avatar}
-          alt={`Potret ilustrasi ${m.name}`}
+          alt={lang === "id" ? `Potret ilustrasi ${m.name}` : `Illustrated portrait of ${m.name}`}
           className="absolute bottom-0 left-1/2 h-[120%] w-auto max-w-none -translate-x-1/2"
           initial={{ y: 30 }}
           whileInView={{ y: 0 }}
@@ -49,7 +52,7 @@ function Member({ member: m, index }: { member: TeamMember; index: number }) {
         <p className="font-display text-xl font-extrabold">{m.name}</p>
         <p className="text-xs font-semibold text-ink-soft">{m.fullName}</p>
         <p className="font-display mt-1 text-sm font-bold text-red-text">{m.role}</p>
-        <p className="mt-1.5 text-sm text-ink-soft">{m.blurb}</p>
+        <p className="mt-1.5 text-sm text-ink-soft">{m.blurb[lang]}</p>
         {(m.linkedin || m.github) && (
           <div className="mt-auto flex gap-2 pt-4">
             {m.linkedin && (
@@ -57,7 +60,7 @@ function Member({ member: m, index }: { member: TeamMember; index: number }) {
                 href={m.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${m.name} di LinkedIn`}
+                aria-label={`${m.name} ${on} LinkedIn`}
                 className="grid h-9 w-9 place-items-center rounded-full bg-track transition-colors hover:bg-ink hover:text-on-ink"
               >
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden>
@@ -70,7 +73,7 @@ function Member({ member: m, index }: { member: TeamMember; index: number }) {
                 href={m.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${m.name} di GitHub`}
+                aria-label={`${m.name} ${on} GitHub`}
                 className="grid h-9 w-9 place-items-center rounded-full bg-track transition-colors hover:bg-ink hover:text-on-ink"
               >
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden>

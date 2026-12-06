@@ -2,9 +2,16 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import type { Lang } from "@/i18n";
 
-export function CopyEmail({ email }: { email: string }) {
+const text = {
+  id: { copy: "Salin email", copied: "Tersalin ✓", live: "Alamat email tersalin" },
+  en: { copy: "Copy email", copied: "Copied ✓", live: "Email address copied" },
+};
+
+export function CopyEmail({ email, lang }: { email: string; lang: Lang }) {
   const [copied, setCopied] = useState(false);
+  const t = text[lang];
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(email);
@@ -28,10 +35,10 @@ export function CopyEmail({ email }: { email: string }) {
           exit={{ y: -8, opacity: 0 }}
           transition={{ duration: 0.15 }}
         >
-          {copied ? "Tersalin ✓" : "Salin email"}
+          {copied ? t.copied : t.copy}
         </motion.span>
       </AnimatePresence>
-      <span className="sr-only" aria-live="polite">{copied ? "Alamat email tersalin" : ""}</span>
+      <span className="sr-only" aria-live="polite">{copied ? t.live : ""}</span>
     </button>
   );
 }

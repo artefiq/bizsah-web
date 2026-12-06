@@ -12,27 +12,51 @@ import { FaqList } from "@/components/FaqList";
 import { CtaBlock } from "@/components/CtaButton";
 import { Reveal } from "@/components/motion";
 import { faqs } from "@/content/faq";
+import { isLive } from "@/site.config";
+import { path, type Lang } from "@/i18n";
 
-export default function Home() {
+const text = {
+  id: {
+    faqEyebrow: "Tanya jawab",
+    faqTitle: "Yang sering ditanyakan.",
+    more: "Pertanyaan lain ada di halaman",
+    support: "Dukungan",
+    c1: "Legalitas usaha.",
+    c2: "Lebih jelas. Lebih tenang.",
+    c3: isLive ? "BizSah tersedia di App Store untuk iPhone dan iPad." : "BizSah segera hadir di App Store untuk iPhone dan iPad.",
+  },
+  en: {
+    faqEyebrow: "FAQ",
+    faqTitle: "Common questions.",
+    more: "More answers on the",
+    support: "Support page",
+    c1: "Business licensing.",
+    c2: "Clearer. Calmer.",
+    c3: isLive ? "BizSah is on the App Store for iPhone and iPad." : "BizSah is coming soon to the App Store for iPhone and iPad.",
+  },
+};
+
+export function HomePage({ lang }: { lang: Lang }) {
+  const t = text[lang];
   return (
     <>
-      <Hero />
-      <Problem />
-      <Steps />
-      <Features />
-      <PrivacyStrip />
-      <Partner />
-      <Team />
+      <Hero lang={lang} />
+      <Problem lang={lang} />
+      <Steps lang={lang} />
+      <Features lang={lang} />
+      <PrivacyStrip lang={lang} />
+      <Partner lang={lang} />
+      <Team lang={lang} />
 
       <section className="mx-auto max-w-3xl px-4 pb-20 sm:px-6 md:pb-28">
-        <SectionHead eyebrow="Tanya jawab" title="Yang sering ditanyakan." />
+        <SectionHead eyebrow={t.faqEyebrow} title={t.faqTitle} />
         <div className="mt-10">
-          <FaqList items={faqs.filter((f) => f.home)} />
+          <FaqList items={faqs[lang].filter((f) => f.home)} />
         </div>
         <p className="mt-6 text-ink-soft">
-          Pertanyaan lain ada di halaman{" "}
-          <Link href="/dukungan" className="font-semibold text-red-text underline underline-offset-2">
-            Dukungan
+          {t.more}{" "}
+          <Link href={path(lang, "/support")} className="font-semibold text-red-text underline underline-offset-2">
+            {t.support}
           </Link>
           .
         </p>
@@ -42,12 +66,12 @@ export default function Home() {
         <Reveal className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#FE6C81] via-[#E20020] to-[#B5001A] p-8 text-white sm:p-12">
           <div className="relative z-10 max-w-2xl">
             <h2 className="text-3xl leading-tight font-extrabold tracking-[-0.01em] sm:text-5xl">
-              Legalitas usaha.
-              <span className="block text-white/80">Lebih jelas. Lebih tenang.</span>
+              {t.c1}
+              <span className="block text-white/80">{t.c2}</span>
             </h2>
-            <p className="mt-4 text-lg text-white/80">BizSah segera hadir di App Store untuk iPhone dan iPad.</p>
+            <p className="mt-4 text-lg text-white/80">{t.c3}</p>
             <div className="mt-8">
-              <CtaBlock inverted />
+              <CtaBlock lang={lang} inverted />
             </div>
           </div>
           <Image

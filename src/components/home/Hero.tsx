@@ -6,16 +6,42 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { PhoneShot } from "../PhoneShot";
 import { CtaBlock } from "../CtaButton";
 import { easeOut, pop } from "../motion";
+import type { Lang } from "@/i18n";
 
 // Gelembung Sahfi bergantian menampilkan hal yang memang dilakukan aplikasi.
-const lines = [
-  { tag: "Code Finder", text: "Saran KBLI untukmu: 13133, Industri Kain Batik." },
-  { tag: "Checklist NIB", text: "Langkah 1 dari 10: siapkan data identitas pemilik." },
-  { tag: "Tanya Sahfi", text: "Ini jawabannya, lengkap dengan sumbernya: FAQ Klinik SiniBisa." },
-  { tag: "Panduan SIINas", text: "Kamu membuat produk sendiri, jadi panduan SIINas ikut ditampilkan." },
-];
+const text = {
+  id: {
+    badge: "Untuk usaha fesyen & kriya",
+    h1a: "Urus izin usaha,",
+    h1b: "tanpa bingung.",
+    lead: "BizSah menemanimu dari memilih kode KBLI sampai mendaftarkan NIB di OSS, dan SIINas kalau kamu memproduksi sendiri. Ceritakan usahamu, lalu ikuti langkah yang sesuai.",
+    partner: "Dikembangkan bersama BPIFK, Kementerian Perindustrian",
+    shot: "Beranda BizSah: KBLI 13133 Industri Kain Batik, progres pendaftaran NIB, dan tombol Tanya Sahfi",
+    lines: [
+      { tag: "Code Finder", text: "Saran KBLI untukmu: 13133, Industri Kain Batik." },
+      { tag: "Checklist NIB", text: "Langkah 1 dari 10: siapkan data identitas pemilik." },
+      { tag: "Tanya Sahfi", text: "Ini jawabannya, lengkap dengan sumbernya: FAQ Klinik SiniBisa." },
+      { tag: "Panduan SIINas", text: "Kamu membuat produk sendiri, jadi panduan SIINas ikut ditampilkan." },
+    ],
+  },
+  en: {
+    badge: "For fashion & craft businesses",
+    h1a: "Business licensing,",
+    h1b: "made clear.",
+    lead: "BizSah guides Indonesian fashion and craft makers from choosing a KBLI code to registering an NIB in OSS, and SIINas if you make your own products. Describe your business, then follow the steps that fit it.",
+    partner: "Built with BPIFK, Indonesia's Ministry of Industry",
+    shot: "BizSah Home: KBLI 13133 Batik Fabric Industry, NIB registration progress, and the Ask Sahfi button",
+    lines: [
+      { tag: "Code Finder", text: "Your suggested KBLI: 13133, Batik Fabric Industry." },
+      { tag: "NIB checklist", text: "Step 1 of 10: prepare the owner's identity details." },
+      { tag: "Ask Sahfi", text: "Here's the answer, with its source: the Klinik SiniBisa FAQ." },
+      { tag: "SIINas guide", text: "You make your own products, so the SIINas guide is included." },
+    ],
+  },
+};
 
-export function Hero() {
+export function Hero({ lang }: { lang: Lang }) {
+  const t = text[lang];
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -25,11 +51,11 @@ export function Hero() {
 
   useEffect(() => {
     if (reduce) return;
-    const t = setInterval(() => setBeat((b) => (b + 1) % lines.length), 3600);
-    return () => clearInterval(t);
-  }, [reduce]);
+    const timer = setInterval(() => setBeat((b) => (b + 1) % t.lines.length), 3600);
+    return () => clearInterval(timer);
+  }, [reduce, t.lines.length]);
 
-  const line = lines[beat];
+  const line = t.lines[beat];
 
   return (
     <section ref={ref} className="page-glow relative overflow-hidden">
@@ -47,13 +73,13 @@ export function Hero() {
             className="font-display inline-flex items-center gap-2 rounded-full border border-card-border bg-surface px-3 py-1.5 text-sm font-bold"
           >
             <span className="h-2 w-2 rounded-full bg-red" aria-hidden />
-            Untuk usaha fesyen & kriya
+            {t.badge}
           </motion.p>
 
           <h1 className="mt-6 text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.01em] sm:text-6xl lg:text-[4.25rem]">
-            <Words text="Urus izin usaha," />
+            <Words text={t.h1a} />
             <span className="block text-red-text">
-              <Words text="tanpa bingung." delay={0.3} />
+              <Words text={t.h1b} delay={0.3} />
             </span>
           </h1>
 
@@ -63,8 +89,7 @@ export function Hero() {
             transition={{ duration: 0.6, ease: easeOut, delay: 0.7 }}
             className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl"
           >
-            BizSah menemanimu dari memilih kode KBLI sampai mendaftarkan NIB di OSS, dan SIINas kalau kamu memproduksi sendiri. Ceritakan
-            usahamu, lalu ikuti langkah yang sesuai.
+            {t.lead}
           </motion.p>
 
           <motion.div
@@ -73,7 +98,7 @@ export function Hero() {
             transition={{ duration: 0.6, ease: easeOut, delay: 0.9 }}
             className="mt-8"
           >
-            <CtaBlock />
+            <CtaBlock lang={lang} />
           </motion.div>
 
           <motion.div
@@ -85,7 +110,7 @@ export function Hero() {
             <span className="rounded-xl bg-white px-2.5 py-1.5 ring-1 ring-card-border">
               <Image src="/brand/bpifk.png" alt="BPIFK" width={58} height={30} className="h-6 w-auto" />
             </span>
-            Dikembangkan bersama BPIFK, Kementerian Perindustrian
+            {t.partner}
           </motion.div>
         </div>
 
@@ -95,7 +120,7 @@ export function Hero() {
             animate={{ y: 0, opacity: 1, rotate: 0 }}
             transition={{ duration: 0.9, ease: easeOut, delay: 0.2 }}
           >
-            <PhoneShot name="home" label="Beranda BizSah: KBLI 13133 Industri Kain Batik, progres pendaftaran NIB, dan tombol Tanya Sahfi" eager />
+            <PhoneShot name="home" label={t.shot} eager />
           </motion.div>
 
           <motion.div style={{ y: sahfiY }} className="pointer-events-none absolute -bottom-6 -left-[30%] w-[52%] sm:-left-[42%]" aria-hidden>

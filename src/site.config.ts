@@ -7,7 +7,7 @@ export type TeamMember = {
   /** Tampil di bawah judul dan di metadata halaman. */
   fullName: string;
   role: string;
-  blurb: string;
+  blurb: { id: string; en: string };
   /** Path di /public. */
   avatar: string;
   linkedin?: string;
@@ -24,14 +24,14 @@ export const site = {
   /** Saat rilis: isi dengan link App Store dan ubah `ctaKind` menjadi "appstore". */
   ctaUrl: "",
   ctaKind: "soon" as "soon" | "appstore",
-  privacyEffectiveDate: "6 Desember 2026",
+  privacyEffectiveDate: { id: "6 Desember 2026", en: "6 December 2026" },
   copyrightYear: 2026,
   partner: {
     short: "BPIFK",
     /** Nama lengkap mitra. */
     full: "Balai Pengembangan Industri Fesyen dan Kriya",
     formerly: "BCIC",
-    ministry: "Kementerian Perindustrian",
+    ministry: { id: "Kementerian Perindustrian", en: "the Ministry of Industry of Indonesia" },
   },
   /** Kosongkan untuk menyembunyikan bagian tim. Ikon tautan hanya muncul kalau diisi. */
   team: [
@@ -39,7 +39,7 @@ export const site = {
       name: "Aline",
       fullName: "Agatha Paskaline",
       role: "Design lead",
-      blurb: "Desain dan memimpin tim desain",
+      blurb: { id: "Desain dan memimpin tim desain", en: "Design, and led the design team" },
       avatar: "/team/aline.png",
       linkedin: "https://www.linkedin.com/in/agatha-paskaline/",
     },
@@ -47,7 +47,7 @@ export const site = {
       name: "Adi",
       fullName: "Adi Artha Wibawa",
       role: "UI/UX designer",
-      blurb: "Antarmuka dan pengalaman pengguna",
+      blurb: { id: "Antarmuka dan pengalaman pengguna", en: "User interface and experience" },
       avatar: "/team/adi.png",
       linkedin: "https://www.linkedin.com/in/adi-artha-wibawa/",
     },
@@ -55,7 +55,7 @@ export const site = {
       name: "Ryan",
       fullName: "Ida Bagus Putu Ryan Paramasatya Putra",
       role: "Developer",
-      blurb: "Pengembangan aplikasi",
+      blurb: { id: "Pengembangan aplikasi", en: "App development" },
       avatar: "/team/ryan.png",
       linkedin: "https://www.linkedin.com/in/ida-bagus-putu-ryan-paramasatya-putra-414913250/",
       github: "https://github.com/GustuRyan",
@@ -64,7 +64,7 @@ export const site = {
       name: "Taufiq",
       fullName: "Ahmad Taufiq Hidayat",
       role: "Developer",
-      blurb: "Pengembangan aplikasi dan Sahfi",
+      blurb: { id: "Pengembangan aplikasi dan Sahfi", en: "App development and Sahfi" },
       avatar: "/team/taufiq.png",
       linkedin: "https://www.linkedin.com/in/ataufiqh/",
       github: "https://github.com/artefiq",
@@ -73,7 +73,7 @@ export const site = {
       name: "Brandon",
       fullName: "Brandon M. Jones",
       role: "PM & lead developer",
-      blurb: "Manajemen proyek dan aplikasi",
+      blurb: { id: "Manajemen proyek dan aplikasi", en: "Project management and the app" },
       avatar: "/team/brandon.png",
       linkedin: "https://www.linkedin.com/in/letsgobjones/",
       github: "https://github.com/letsgobjones",
@@ -83,5 +83,9 @@ export const site = {
 };
 
 export const isLive = site.ctaKind === "appstore" && site.ctaUrl !== "";
-export const ctaLabel = isLive ? "Unduh di App Store" : "Segera hadir di App Store";
-export const ctaShort = isLive ? "Unduh" : "Segera hadir";
+
+const cta = {
+  id: { label: isLive ? "Unduh di App Store" : "Segera hadir di App Store", short: isLive ? "Unduh" : "Segera hadir" },
+  en: { label: isLive ? "Download on the App Store" : "Coming soon to the App Store", short: isLive ? "Download" : "Coming soon" },
+};
+export const ctaText = (lang: "id" | "en") => cta[lang];

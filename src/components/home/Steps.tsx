@@ -3,39 +3,51 @@
 import { motion } from "motion/react";
 import { SectionHead } from "../Eyebrow";
 import { Reveal, easeOut } from "../motion";
+import type { Lang } from "@/i18n";
 
-const steps = [
-  {
-    n: "1",
-    title: "Ceritakan usahamu",
-    body: "Tulis atau ucapkan apa yang kamu buat atau jual, misalnya batik tulis. Lalu pilih: kamu membuatnya sendiri, atau hanya menjualnya.",
-    visual: <ChipsVisual />,
+// Isi visual meniru layar aplikasi, yang berbahasa Indonesia; teks KBLI resmi tetap berbahasa Indonesia.
+const text = {
+  id: {
+    eyebrow: "Cara kerjanya",
+    title: "Tiga langkah, mulai dari ceritamu.",
+    step: "LANGKAH",
+    steps: [
+      { title: "Ceritakan usahamu", body: "Tulis atau ucapkan apa yang kamu buat atau jual, misalnya batik tulis. Lalu pilih: kamu membuatnya sendiri, atau hanya menjualnya." },
+      { title: "Dapat saran KBLI", body: "Code Finder mencocokkan ceritamu dengan KBLI 2025 dan memberi beberapa pilihan. Periksa rangkumannya, ubah kalau kurang pas." },
+      { title: "Ikuti checklist NIB", body: "Langkah pendaftaran NIB di OSS dan dokumen yang perlu disiapkan, disusun sesuai KBLI dan skala usahamu. Centang satu per satu." },
+    ],
+    chips: ["Baju", "Tas", "Sepatu", "Batik", "Perhiasan", "Rotan"],
+    rows: ["Siapkan data identitas", "Buat akun OSS", "Lengkapi data usaha"],
   },
-  {
-    n: "2",
-    title: "Dapat saran KBLI",
-    body: "Code Finder mencocokkan ceritamu dengan KBLI 2025 dan memberi beberapa pilihan. Periksa rangkumannya, ubah kalau kurang pas.",
-    visual: <KbliVisual />,
+  en: {
+    eyebrow: "How it works",
+    title: "Three steps, starting with your story.",
+    step: "STEP",
+    steps: [
+      { title: "Describe your business", body: "Type or say what you make or sell, for example hand-drawn batik. Then choose: do you make it yourself, or only sell it?" },
+      { title: "Get a KBLI suggestion", body: "Code Finder matches your description against KBLI 2025 and gives you a few options. Check the summary and change it if it isn't quite right." },
+      { title: "Follow the NIB checklist", body: "The NIB registration steps in OSS and the documents to prepare, arranged for your KBLI and business size. Tick them off one by one." },
+    ],
+    chips: ["Clothes", "Bags", "Shoes", "Batik", "Jewellery", "Rattan"],
+    rows: ["Prepare identity details", "Create an OSS account", "Complete business details"],
   },
-  {
-    n: "3",
-    title: "Ikuti checklist NIB",
-    body: "Langkah pendaftaran NIB di OSS dan dokumen yang perlu disiapkan, disusun sesuai KBLI dan skala usahamu. Centang satu per satu.",
-    visual: <CheckVisual />,
-  },
-];
+};
 
-export function Steps() {
+export function Steps({ lang }: { lang: Lang }) {
+  const t = text[lang];
+  const visuals = [<ChipsVisual key="c" chips={t.chips} />, <KbliVisual key="k" lang={lang} />, <CheckVisual key="r" rows={t.rows} />];
   return (
     <section className="bg-blush/60 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHead eyebrow="Cara kerjanya" title="Tiga langkah, mulai dari ceritamu." />
+        <SectionHead eyebrow={t.eyebrow} title={t.title} />
         <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {steps.map((s, i) => (
-            <Reveal key={s.n} delay={i * 0.12}>
+          {t.steps.map((s, i) => (
+            <Reveal key={s.title} delay={i * 0.12}>
               <article className="flex h-full flex-col rounded-[1.75rem] bg-surface p-6 ring-1 ring-card-border">
-                <div className="grid h-44 place-items-center overflow-hidden rounded-2xl bg-page">{s.visual}</div>
-                <p className="font-display mt-6 text-sm font-extrabold text-red-text">LANGKAH {s.n}</p>
+                <div className="grid h-44 place-items-center overflow-hidden rounded-2xl bg-page">{visuals[i]}</div>
+                <p className="font-display mt-6 text-sm font-extrabold text-red-text">
+                  {t.step} {i + 1}
+                </p>
                 <h3 className="mt-1 text-2xl font-extrabold">{s.title}</h3>
                 <p className="mt-2 leading-relaxed text-ink-soft">{s.body}</p>
               </article>
@@ -47,10 +59,9 @@ export function Steps() {
   );
 }
 
-function ChipsVisual() {
-  const chips = ["Baju", "Tas", "Sepatu", "Batik", "Perhiasan", "Rotan"];
+function ChipsVisual({ chips }: { chips: string[] }) {
   return (
-    <div className="grid w-[82%] grid-cols-3 gap-2" aria-hidden>
+    <div className="grid w-[86%] grid-cols-3 gap-2" aria-hidden>
       {chips.map((c, i) => (
         <motion.span
           key={c}
@@ -58,9 +69,7 @@ function ChipsVisual() {
           whileInView={{ scale: 1, opacity: 1 }}
           viewport={{ once: true }}
           transition={{ type: "spring", stiffness: 300, damping: 16, delay: 0.15 + i * 0.07 }}
-          className={`font-display rounded-xl px-2 py-2 text-center text-sm font-bold ${
-            c === "Batik" ? "bg-brand text-white" : "bg-white text-[#1b0f11] shadow-sm"
-          }`}
+          className={`font-display rounded-xl px-1 py-2 text-center text-sm font-bold ${c === "Batik" ? "bg-brand text-white" : "bg-white text-[#1b0f11] shadow-sm"}`}
         >
           {c}
         </motion.span>
@@ -69,7 +78,7 @@ function ChipsVisual() {
   );
 }
 
-function KbliVisual() {
+function KbliVisual({ lang }: { lang: Lang }) {
   return (
     <motion.div
       aria-hidden
@@ -94,15 +103,14 @@ function KbliVisual() {
         </motion.span>
       </div>
       <p className="font-display mt-1 font-bold">Industri Kain Batik</p>
-      <p className="mt-2 text-xs text-[#1b0f11]/55">Sumber: KBLI 2025 · BPS</p>
+      <p className="mt-2 text-xs text-[#1b0f11]/55">{lang === "id" ? "Sumber" : "Source"}: KBLI 2025 · BPS</p>
     </motion.div>
   );
 }
 
-function CheckVisual() {
-  const rows = ["Siapkan data identitas", "Buat akun OSS", "Lengkapi data usaha"];
+function CheckVisual({ rows }: { rows: string[] }) {
   return (
-    <div className="w-[82%] space-y-2" aria-hidden>
+    <div className="w-[86%] space-y-2" aria-hidden>
       {rows.map((r, i) => (
         <motion.div
           key={r}
