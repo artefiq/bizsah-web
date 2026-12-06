@@ -1,0 +1,1 @@
+{ "redirects": [{ "source": "/support", "destination": "/dukungan", "permanent": true }, { "source": "/privacy", "destination": "/privasi", "permanent": true }] }
