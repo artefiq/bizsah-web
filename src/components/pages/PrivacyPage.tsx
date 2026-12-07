@@ -81,10 +81,6 @@ const id = {
             <strong>Riwayat konsultasi:</strong> status permintaan (menunggu, diterima, ditolak, dibatalkan), tautan pertemuan dari staf, alasan
             penolakan, dan apakah kamu hadir.
           </li>
-          <li>
-            <strong>Token notifikasi perangkat</strong>, supaya kami bisa memberi kabar tentang permintaanmu. Token ini dihapus saat kamu keluar dari
-            akun.
-          </li>
         </ul>
         <p>
           Data ini hanya dipakai untuk mengatur konsultasi dan hanya bisa dibaca olehmu dan staf {p.short} yang menangani konsultasi. Kami tidak
@@ -220,7 +216,7 @@ const en: typeof id = {
       <p>
         BizSah (“the app”) is an iPhone and iPad app that helps fashion and craft business owners in Indonesia get their business licences in
         order. BizSah is published on the App Store by <strong>{site.publisher}</strong> and built by the BizSah team (“we”, “us”), together with{" "}
-        {p.short} ({p.full}, the Fashion and Craft Industry Development Center under {p.ministry.en}). This policy covers the app and this website.
+        {p.short} ({p.full}, the Fashion and Craft Industry Empowerment Center under {p.ministry.en}). This policy covers the app and this website.
         Questions? Email {mail}.
       </p>
     ),
@@ -257,9 +253,6 @@ const en: typeof id = {
           <li>
             <strong>Consultation history:</strong> the request status (pending, accepted, declined, cancelled), the meeting link from staff, the
             reason for declining, and whether you attended.
-          </li>
-          <li>
-            <strong>Device notification token</strong>, so we can update you about your requests. This token is removed when you sign out.
           </li>
         </ul>
         <p>
