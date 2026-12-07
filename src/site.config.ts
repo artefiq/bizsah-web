@@ -29,7 +29,7 @@ export const site = {
   partner: {
     short: "BPIFK",
     /** Nama lengkap mitra. */
-    full: "Balai Pengembangan Industri Fesyen dan Kriya",
+    full: "Balai Pemberdayaan Industri Fesyen dan Kriya",
     formerly: "BCIC",
     ministry: { id: "Kementerian Perindustrian", en: "the Ministry of Industry of Indonesia" },
   },
